@@ -4,7 +4,7 @@ import 'package:bassicity/screens/home_screen.dart';
 import 'package:bassicity/screens/notes_screen.dart';
 import 'package:bassicity/screens/torch_screen.dart';
 import 'package:flutter/material.dart';
-
+late Size mq;
 void main() {
   runApp(const MyApp());
 }
@@ -80,6 +80,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    mq=MediaQuery.of(context).size;
     // This method is rerun every time setState is called, for instance as done
     // by the _incrementCounter method above.
     //

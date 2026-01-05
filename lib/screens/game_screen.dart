@@ -508,7 +508,7 @@ class _GameScreenState extends State<GameScreen> {
 
   Widget _buildGame() {
     final screenWidth = MediaQuery.of(context).size.width;
-    final cellSize = (screenWidth - 80) / 3;
+    final cellSize = (screenWidth - 80) / 4;
 
     return Scaffold(
       body: Container(

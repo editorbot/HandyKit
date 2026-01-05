@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
+import '../main.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
 
@@ -96,11 +98,11 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
             ],
           ),
         ),
-        child: SafeArea(
-          child: Stack(
-            children: [
-              // Main Content
-              Padding(
+        child: Stack(
+          children: [
+            // Main Content
+            SafeArea(
+              child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Column(
                   children: [
@@ -148,7 +150,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         alignment: WrapAlignment.spaceAround,
                         children: _menuItems.map((item) {
                           return SizedBox(
-                            width: (MediaQuery.of(context).size.width - 80) / 2,
+                            width: (MediaQuery.of(context).size.width - 60) / 2,
                             child: InkWell(
                               onTap: ()=>_navigateTo(item.route),
                               child: Column(
@@ -193,52 +195,54 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                   ],
                 ),
               ),
-              // Overlay
-              if (_isOpen)
-                GestureDetector(
-                  onTap: _toggleMenu,
-                  child: Container(
-                    color: Colors.black.withOpacity(0.5),
-                  ),
-                ),
-              // Floating Menu
-              Positioned(
-                bottom: 40,
-                right: 30,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // Menu Items
-                    ..._menuItems.asMap().entries.map((entry) {
-                      final index = entry.key;
-                      final item = entry.value;
-                      return _buildMenuItem(item, index);
-                    }).toList(),
-                    // FAB
-                    AnimatedBuilder(
-                      animation: _animation,
-                      builder: (context, child) {
-                        return Transform.rotate(
-                          angle: _animation.value * math.pi * 0.75,
-                          child: child,
-                        );
-                      },
-                      child: FloatingActionButton(
-                        onPressed: _toggleMenu,
-                        backgroundColor: const Color(0xFFFF6B6B),
-                        elevation: 10,
-                        child: const Icon(
-                          Icons.add,
-                          size: 36,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ],
+            ),
+            // Overlay
+            if (_isOpen)
+              GestureDetector(
+                onTap: _toggleMenu,
+                child: Container(
+                  color: Colors.black.withOpacity(0.5),
                 ),
               ),
-            ],
-          ),
+
+          ],
+        ),
+
+      ),
+      floatingActionButton: // Floating Menu
+
+      Padding(
+        padding: const EdgeInsets.only(right:100.0,bottom: 110),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            // Menu Items
+            ..._menuItems.asMap().entries.map((entry) {
+              final index = entry.key;
+              final item = entry.value;
+              return _buildMenuItem(item, index);
+            }).toList(),
+            // FAB
+            AnimatedBuilder(
+              animation: _animation,
+              builder: (context, child) {
+                return Transform.rotate(
+                  angle: _animation.value * math.pi * 0.75,
+                  child: child,
+                );
+              },
+              child: FloatingActionButton(
+                onPressed: _toggleMenu,
+                backgroundColor: const Color(0xFFFF6B6B),
+                elevation: 10,
+                child: const Icon(
+                  Icons.add,
+                  size: 36,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
