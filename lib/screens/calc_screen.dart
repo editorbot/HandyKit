@@ -156,18 +156,18 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         padding: const EdgeInsets.all(4),
         child: Material(
           elevation: 4,
-          borderRadius: BorderRadius.circular(35),
+          borderRadius:  BorderRadius.circular(isScientific ? 25: 35),
           color: color ?? Colors.white.withOpacity(0.1),
           child: InkWell(
             onTap: onPress,
-            borderRadius: BorderRadius.circular(35),
+            borderRadius: BorderRadius.circular(isScientific ? 25 :35),
             child: Container(
-              height: 70,
+              height: isScientific ? 50 :70,
               alignment: Alignment.center,
               child: Text(
                 label,
                 style: TextStyle(
-                  fontSize: 28,
+                  fontSize: isScientific ? 18 :28,
                   fontWeight: FontWeight.w600,
                   color: textColor ?? Colors.white,
                 ),
@@ -253,8 +253,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
               ),
               // Display
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                height: 150,
+                padding: const EdgeInsets.only(bottom: 20, left: 20,right: 20),
+                height: 132,
                 alignment: Alignment.bottomRight,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
@@ -271,15 +271,12 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       reverse: true,
-                      child: Expanded(
-                        flex: 2,
-                        child: Text(
-                          display,
-                          style:  TextStyle(
-                            fontSize: 56,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
+                      child: Text(
+                        display,
+                        style:  TextStyle(
+                          fontSize: 46,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
                         ),
                       ),
                     ),
@@ -303,7 +300,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
               // Scientific Panel
               if (isScientific) ...[
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, ),
                   child: Column(
                     children: [
                       Row(
@@ -337,9 +334,9 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
               // Basic Buttons
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(12),
+                  padding:  const EdgeInsets.all(12),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    mainAxisAlignment:  MainAxisAlignment.spaceEvenly,
                     children: [
                       Row(
                         children: [

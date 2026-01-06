@@ -209,10 +209,11 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         ),
 
       ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: // Floating Menu
 
       Padding(
-        padding: const EdgeInsets.only(right:100.0,bottom: 110),
+        padding: const EdgeInsets.only(bottom: 18.0),
         child: Stack(
           alignment: Alignment.center,
           children: [

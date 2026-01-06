@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:torch_light/torch_light.dart';
 
 class FlashlightScreen extends StatefulWidget {
   const FlashlightScreen({Key? key}) : super(key: key);
@@ -22,21 +23,21 @@ class _FlashlightScreenState extends State<FlashlightScreen> {
     });
 
     // Uncomment when torch_light package is added:
-    // try {
-    //   if (isFlashlightOn) {
-    //     TorchLight.enableTorch();
-    //   } else {
-    //     TorchLight.disableTorch();
-    //   }
-    // } catch (e) {
-    //   print('Could not enable flashlight: $e');
-    // }
+    try {
+      if (isFlashlightOn) {
+        TorchLight.enableTorch();
+      } else {
+        TorchLight.disableTorch();
+      }
+    } catch (e) {
+      print('Could not enable flashlight: $e');
+    }
   }
 
   @override
   void dispose() {
     // Uncomment when torch_light package is added:
-    // TorchLight.disableTorch();
+    TorchLight.disableTorch();
     super.dispose();
   }
 

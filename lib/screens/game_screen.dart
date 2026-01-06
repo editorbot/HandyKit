@@ -288,9 +288,14 @@ class _GameScreenState extends State<GameScreen> {
                           color: Color(0xFF333333),
                         ),
                       ),
-                      IconButton(
-                        icon: const Icon(Icons.close, size: 28),
-                        onPressed: () => setState(() => _showStats = false),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 15),
+                        child: Expanded(
+                          child: IconButton(
+                            icon: const Icon(Icons.close, size: 28),
+                            onPressed: () => setState(() => _showStats = false),
+                          ),
+                        ),
                       ),
                     ],
                   ),
