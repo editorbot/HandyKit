@@ -77,7 +77,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   }
 
   void _navigateTo(String route) {
-    _toggleMenu();
+    // _toggleMenu();
     Future.delayed(const Duration(milliseconds: 300), () {
       Navigator.pushNamed(context, route);
     });
@@ -216,12 +216,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         child: Stack(
           alignment: Alignment.center,
           children: [
-            // Menu Items
-            ..._menuItems.asMap().entries.map((entry) {
-              final index = entry.key;
-              final item = entry.value;
-              return _buildMenuItem(item, index);
-            }).toList(),
+
             // FAB
             AnimatedBuilder(
               animation: _animation,
@@ -232,16 +227,23 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 );
               },
               child: FloatingActionButton(
+                // shape: ,
                 onPressed: _toggleMenu,
                 backgroundColor: const Color(0xFFFF6B6B),
                 elevation: 10,
                 child: const Icon(
-                  Icons.add,
+                  Icons.close,
                   size: 36,
                   color: Colors.white,
                 ),
               ),
             ),
+            // Menu Items
+            ..._menuItems.asMap().entries.map((entry) {
+              final index = entry.key;
+              final item = entry.value;
+              return _buildMenuItem(item, index);
+            }).toList(),
           ],
         ),
       ),
@@ -277,7 +279,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           Material(
             color: Colors.transparent,
             child: InkWell(
-              onTap: () => _navigateTo(item.route),
+              onTap: ()=>_navigateTo(item.route),
               borderRadius: BorderRadius.circular(30),
               child: Container(
                 width: 60,
