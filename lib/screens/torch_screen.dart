@@ -17,7 +17,7 @@ class _FlashlightScreenState extends State<FlashlightScreen> {
   // torch_light: ^1.0.0 (in pubspec.yaml)
   // and import 'package:torch_light/torch_light.dart';
 
-  void toggleFlashlight() {
+  Future<void> toggleFlashlight() async {
     setState(() {
       isFlashlightOn = !isFlashlightOn;
     });
@@ -25,9 +25,9 @@ class _FlashlightScreenState extends State<FlashlightScreen> {
     // Uncomment when torch_light package is added:
     try {
       if (isFlashlightOn) {
-        TorchLight.enableTorch();
+     await   TorchLight.enableTorch();
       } else {
-        TorchLight.disableTorch();
+      await  TorchLight.disableTorch();
       }
     } catch (e) {
       print('Could not enable flashlight: $e');

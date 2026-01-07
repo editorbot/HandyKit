@@ -157,13 +157,13 @@ class _GameScreenState extends State<GameScreen> {
       }
     }
 
-    if (bestMove != -1) {
-      _handleMove(bestMove);
-    }
-
     setState(() {
       _isAiThinking = false;
     });
+
+    if (bestMove != -1) {
+      _handleMove(bestMove);
+    }
   }
 
   void _handleMove(int index) {
@@ -516,120 +516,118 @@ class _GameScreenState extends State<GameScreen> {
     final cellSize = (screenWidth - 80) / 4;
 
     return Scaffold(
-      body: Expanded(
-        child: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF1a1a2e),
-                Color(0xFF16213e),
-                Color(0xFF0f3460),
-              ],
-            ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF1a1a2e),
+              Color(0xFF16213e),
+              Color(0xFF0f3460),
+            ],
           ),
-          child: SafeArea(
-            child: Column(
-              children: [
-                // Header
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Colors.white, size: 28),
-                        onPressed: () => setState(() {
-                          _gameMode = null;
-                          _resetGame();
-                        }),
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              // Header
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.arrow_back, color: Colors.white, size: 28),
+                      onPressed: () => setState(() {
+                        _gameMode = null;
+                        _resetGame();
+                      }),
+                    ),
+                    Text(
+                      _gameMode == GameMode.single ? 'vs AI' : '2 Players',
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
                       ),
-                      Text(
-                        _gameMode == GameMode.single ? 'vs AI' : '2 Players',
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.bar_chart, color: Color(0xFFFFD700), size: 28),
+                      onPressed: () => setState(() => _showStats = true),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Status
+                    Container(
+                      margin: const EdgeInsets.only(bottom: 32),
+                      child: _winner != null
+                          ? Text(
+                        _winner == 'draw' ? "It's a Draw!" : 'Player $_winner Wins!',
+                        style: const TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFFFFD700),
+                        ),
+                      )
+                          : Text(
+                        'Current Player: ${_currentPlayer.name}',
                         style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                         ),
                       ),
-                      IconButton(
-                        icon: const Icon(Icons.bar_chart, color: Color(0xFFFFD700), size: 28),
-                        onPressed: () => setState(() => _showStats = true),
+                    ),
+                    // Board
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      margin: const EdgeInsets.symmetric(horizontal: 20),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(20),
                       ),
-                    ],
-                  ),
+                      child: Column(
+                        children: List.generate(3, (row) {
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: List.generate(3, (col) {
+                              final index = row * 3 + col;
+                              return _buildCell(index, cellSize);
+                            }),
+                          );
+                        }),
+                      ),
+                    ),
+                    // New Game Button
+                    Container(
+                      margin: const EdgeInsets.only(top: 32),
+                      child: ElevatedButton.icon(
+                        onPressed: _resetGame,
+                        icon: const Icon(Icons.refresh, size: 24),
+                        label: const Text(
+                          'New Game',
+                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF4A90E2),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      // Status
-                      Container(
-                        margin: const EdgeInsets.only(bottom: 32),
-                        child: _winner != null
-                            ? Text(
-                          _winner == 'draw' ? "It's a Draw!" : 'Player $_winner Wins!',
-                          style: const TextStyle(
-                            fontSize: 32,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFFFFD700),
-                          ),
-                        )
-                            : Text(
-                          'Current Player: ${_currentPlayer.name}',
-                          style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                      // Board
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        margin: const EdgeInsets.symmetric(horizontal: 20),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Column(
-                          children: List.generate(3, (row) {
-                            return Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: List.generate(3, (col) {
-                                final index = row * 3 + col;
-                                return _buildCell(index, cellSize);
-                              }),
-                            );
-                          }),
-                        ),
-                      ),
-                      // New Game Button
-                      Container(
-                        margin: const EdgeInsets.only(top: 32),
-                        child: ElevatedButton.icon(
-                          onPressed: _resetGame,
-                          icon: const Icon(Icons.refresh, size: 24),
-                          label: const Text(
-                            'New Game',
-                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF4A90E2),
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
