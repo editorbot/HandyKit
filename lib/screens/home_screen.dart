@@ -1,4 +1,8 @@
+import 'package:bassicity/controllers/native_ad_controller.dart';
+import 'package:bassicity/helper/ad_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'dart:math' as math;
 
 import '../main.dart';
@@ -14,6 +18,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   late AnimationController _animationController;
   late Animation<double> _animation;
   bool _isOpen = false;
+  final _adController=NativeAdController();
 
   final List<MenuItem> _menuItems = [
     MenuItem(
@@ -85,6 +90,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
+    _adController.ad=AdHelper.loadNativeAd(adController: _adController);
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -209,45 +215,52 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         ),
 
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: // Floating Menu
-
-      Padding(
-        padding: const EdgeInsets.only(bottom: 18.0),
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-
-            // FAB
-            AnimatedBuilder(
-              animation: _animation,
-              builder: (context, child) {
-                return Transform.rotate(
-                  angle: _animation.value * math.pi * 0.75,
-                  child: child,
-                );
-              },
-              child: FloatingActionButton(
-                // shape: ,
-                onPressed: _toggleMenu,
-                backgroundColor: const Color(0xFFFF6B6B),
-                elevation: 10,
-                child: const Icon(
-                  Icons.close,
-                  size: 36,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-            // Menu Items
-            ..._menuItems.asMap().entries.map((entry) {
-              final index = entry.key;
-              final item = entry.value;
-              return _buildMenuItem(item, index);
-            }).toList(),
-          ],
-        ),
-      ),
+      // floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      // floatingActionButton: // Floating Menu
+      //
+      // Padding(
+      //   padding: const EdgeInsets.only(bottom: 18.0),
+      //   child: Stack(
+      //     alignment: Alignment.center,
+      //     children: [
+      //
+      //       // FAB
+      //       AnimatedBuilder(
+      //         animation: _animation,
+      //         builder: (context, child) {
+      //           return Transform.rotate(
+      //             angle: _animation.value * math.pi * 0.75,
+      //             child: child,
+      //           );
+      //         },
+      //         child: FloatingActionButton(
+      //           // shape: ,
+      //           onPressed: _toggleMenu,
+      //           backgroundColor: const Color(0xFFFF6B6B),
+      //           elevation: 10,
+      //           child: const Icon(
+      //             Icons.close,
+      //             size: 36,
+      //             color: Colors.white,
+      //           ),
+      //         ),
+      //       ),
+      //       // Menu Items
+      //       ..._menuItems.asMap().entries.map((entry) {
+      //         final index = entry.key;
+      //         final item = entry.value;
+      //         return _buildMenuItem(item, index);
+      //       }).toList(),
+      //     ],
+      //   ),
+      // ),
+      bottomNavigationBar: _adController.ad!=null && _adController.adLoaded.isTrue ?
+SafeArea(child:
+SizedBox(height:85,child:
+AdWidget(ad: _adController.ad!)
+     )
+  ):null
+      ,
     );
   }
 

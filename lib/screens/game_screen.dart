@@ -267,90 +267,94 @@ class _GameScreenState extends State<GameScreen> {
         child: Center(
           child: GestureDetector(
             onTap: () {},
-            child: Container(
-              width: MediaQuery.of(context).size.width * 0.85,
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'Game Statistics',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF333333),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 15),
-                        child: Expanded(
-                          child: IconButton(
-                            icon: const Icon(Icons.close, size: 28),
-                            onPressed: () => setState(() => _showStats = false),
+            child: Stack(
+              children: [Container(
+                width: MediaQuery.of(context).size.width * 0.85,
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child:  Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text(
+                          'Game Statistics',
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF333333),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  const Text(
-                    'Single Player',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF4A90E2),
+                        const SizedBox(height: 24),
+                        const Text(
+                          'Single Player',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF4A90E2),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildStatRow('Wins:', _stats.singlePlayerWins),
+                        _buildStatRow('Losses:', _stats.singlePlayerLosses),
+                        _buildStatRow('Draws:', _stats.singlePlayerDraws),
+                        const SizedBox(height: 24),
+                        const Text(
+                          'Two Players',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF4A90E2),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildStatRow('Player X Wins:', _stats.twoPlayerXWins),
+                        _buildStatRow('Player O Wins:', _stats.twoPlayerOWins),
+                        _buildStatRow('Draws:', _stats.twoPlayerDraws),
+                        const SizedBox(height: 24),
+                        ElevatedButton(
+                          onPressed: _resetStats,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFFF6B6B),
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            minimumSize: const Size(double.infinity, 0),
+                          ),
+                          child: const Text(
+                            'Reset Statistics',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  _buildStatRow('Wins:', _stats.singlePlayerWins),
-                  _buildStatRow('Losses:', _stats.singlePlayerLosses),
-                  _buildStatRow('Draws:', _stats.singlePlayerDraws),
-                  const SizedBox(height: 24),
-                  const Text(
-                    'Two Players',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF4A90E2),
-                    ),
+
+
+                ),
+                Positioned(
+                  top: 3,
+                  right: 3,
+                  child: IconButton(
+                    icon: const Icon(Icons.close, size: 28),
+                    onPressed: () => setState(() => _showStats = false),
                   ),
-                  const SizedBox(height: 12),
-                  _buildStatRow('Player X Wins:', _stats.twoPlayerXWins),
-                  _buildStatRow('Player O Wins:', _stats.twoPlayerOWins),
-                  _buildStatRow('Draws:', _stats.twoPlayerDraws),
-                  const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: _resetStats,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFF6B6B),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      minimumSize: const Size(double.infinity, 0),
-                    ),
-                    child: const Text(
-                      'Reset Statistics',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+          ]
+            ),
+
             ),
           ),
         ),
-      ),
+
     );
   }
 
