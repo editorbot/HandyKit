@@ -10,7 +10,8 @@ import 'helper/ad_helper.dart';
 import 'helper/config.dart';
 late Size mq;
 Future<void> main() async {
-  // await Firebase.initializeApp();
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   //initialize remote config
   await Config.initConfig();
   // await Pref.initializeHive();

@@ -91,176 +91,178 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   @override
   Widget build(BuildContext context) {
     _adController.ad=AdHelper.loadNativeAd(adController: _adController);
-    return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF1a1a2e),
-              Color(0xFF16213e),
-              Color(0xFF0f3460),
+    return Obx(()=>
+      Scaffold(
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF1a1a2e),
+                Color(0xFF16213e),
+                Color(0xFF0f3460),
+              ],
+            ),
+          ),
+          child: Stack(
+            children: [
+              // Main Content
+              SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 60),
+                      // Header
+                      const Icon(
+                        Icons.build,
+                        size: 60,
+                        color: Color(0xFFFFD700),
+                      ),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'HandyKit',
+                        style: TextStyle(
+                          fontSize: 42,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          letterSpacing: 1,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Your All-in-One Utility App',
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Color(0xFFa0a0a0),
+                        ),
+                      ),
+                      const SizedBox(height: 40),
+                      // Features
+                      const Text(
+                        'Tap the button below to get started!',
+                        style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 32),
+                      Expanded(
+                        child: Wrap(
+                          spacing: 20,
+                          runSpacing: 32,
+                          alignment: WrapAlignment.spaceAround,
+                          children: _menuItems.map((item) {
+                            return SizedBox(
+                              width: (MediaQuery.of(context).size.width - 60) / 2,
+                              child: InkWell(
+                                onTap: ()=>_navigateTo(item.route),
+                                child: Column(
+                                  children: [
+                                    Container(
+                                      width: 70,
+                                      height: 70,
+                                      decoration: BoxDecoration(
+                                        color: item.color,
+                                        shape: BoxShape.circle,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withOpacity(0.3),
+                                            blurRadius: 8,
+                                            offset: const Offset(0, 4),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Icon(
+                                        item.icon,
+                                        size: 35,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 12),
+                                    Text(
+                                      item.title,
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              // Overlay
+              if (_isOpen)
+                GestureDetector(
+                  onTap: _toggleMenu,
+                  child: Container(
+                    color: Colors.black.withOpacity(0.5),
+                  ),
+                ),
+      
             ],
           ),
+      
         ),
-        child: Stack(
-          children: [
-            // Main Content
-            SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  children: [
-                    const SizedBox(height: 60),
-                    // Header
-                    const Icon(
-                      Icons.build,
-                      size: 60,
-                      color: Color(0xFFFFD700),
-                    ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'HandyKit',
-                      style: TextStyle(
-                        fontSize: 42,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                        letterSpacing: 1,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Your All-in-One Utility App',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Color(0xFFa0a0a0),
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-                    // Features
-                    const Text(
-                      'Tap the button below to get started!',
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 32),
-                    Expanded(
-                      child: Wrap(
-                        spacing: 20,
-                        runSpacing: 32,
-                        alignment: WrapAlignment.spaceAround,
-                        children: _menuItems.map((item) {
-                          return SizedBox(
-                            width: (MediaQuery.of(context).size.width - 60) / 2,
-                            child: InkWell(
-                              onTap: ()=>_navigateTo(item.route),
-                              child: Column(
-                                children: [
-                                  Container(
-                                    width: 70,
-                                    height: 70,
-                                    decoration: BoxDecoration(
-                                      color: item.color,
-                                      shape: BoxShape.circle,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.3),
-                                          blurRadius: 8,
-                                          offset: const Offset(0, 4),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Icon(
-                                      item.icon,
-                                      size: 35,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 12),
-                                  Text(
-                                    item.title,
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            // Overlay
-            if (_isOpen)
-              GestureDetector(
-                onTap: _toggleMenu,
-                child: Container(
-                  color: Colors.black.withOpacity(0.5),
-                ),
-              ),
-
-          ],
-        ),
-
+        // floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+        // floatingActionButton: // Floating Menu
+        //
+        // Padding(
+        //   padding: const EdgeInsets.only(bottom: 18.0),
+        //   child: Stack(
+        //     alignment: Alignment.center,
+        //     children: [
+        //
+        //       // FAB
+        //       AnimatedBuilder(
+        //         animation: _animation,
+        //         builder: (context, child) {
+        //           return Transform.rotate(
+        //             angle: _animation.value * math.pi * 0.75,
+        //             child: child,
+        //           );
+        //         },
+        //         child: FloatingActionButton(
+        //           // shape: ,
+        //           onPressed: _toggleMenu,
+        //           backgroundColor: const Color(0xFFFF6B6B),
+        //           elevation: 10,
+        //           child: const Icon(
+        //             Icons.close,
+        //             size: 36,
+        //             color: Colors.white,
+        //           ),
+        //         ),
+        //       ),
+        //       // Menu Items
+        //       ..._menuItems.asMap().entries.map((entry) {
+        //         final index = entry.key;
+        //         final item = entry.value;
+        //         return _buildMenuItem(item, index);
+        //       }).toList(),
+        //     ],
+        //   ),
+        // ),
+        bottomNavigationBar: _adController.ad!=null && _adController.adLoaded.isTrue ?
+      SafeArea(child:
+      SizedBox(height:85,child:
+      AdWidget(ad: _adController.ad!)
+       )
+        ):null
+        ,
       ),
-      // floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      // floatingActionButton: // Floating Menu
-      //
-      // Padding(
-      //   padding: const EdgeInsets.only(bottom: 18.0),
-      //   child: Stack(
-      //     alignment: Alignment.center,
-      //     children: [
-      //
-      //       // FAB
-      //       AnimatedBuilder(
-      //         animation: _animation,
-      //         builder: (context, child) {
-      //           return Transform.rotate(
-      //             angle: _animation.value * math.pi * 0.75,
-      //             child: child,
-      //           );
-      //         },
-      //         child: FloatingActionButton(
-      //           // shape: ,
-      //           onPressed: _toggleMenu,
-      //           backgroundColor: const Color(0xFFFF6B6B),
-      //           elevation: 10,
-      //           child: const Icon(
-      //             Icons.close,
-      //             size: 36,
-      //             color: Colors.white,
-      //           ),
-      //         ),
-      //       ),
-      //       // Menu Items
-      //       ..._menuItems.asMap().entries.map((entry) {
-      //         final index = entry.key;
-      //         final item = entry.value;
-      //         return _buildMenuItem(item, index);
-      //       }).toList(),
-      //     ],
-      //   ),
-      // ),
-      bottomNavigationBar: _adController.ad!=null && _adController.adLoaded.isTrue ?
-SafeArea(child:
-SizedBox(height:85,child:
-AdWidget(ad: _adController.ad!)
-     )
-  ):null
-      ,
     );
   }
 
