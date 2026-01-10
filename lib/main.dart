@@ -2,6 +2,7 @@ import 'package:bassicity/screens/calc_screen.dart';
 import 'package:bassicity/screens/game_screen.dart';
 import 'package:bassicity/screens/home_screen.dart';
 import 'package:bassicity/screens/notes_screen.dart';
+import 'package:bassicity/screens/splash_screen.dart';
 import 'package:bassicity/screens/torch_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -46,8 +47,9 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
 
       ),
-      home: const HomeScreen(),
+      home: const SplashScreen(),
       routes: {
+        '/home':(context)=>HomeScreen(),
         '/flashlight': (context) =>  FlashlightScreen(),
         '/calculator': (context) =>  CalculatorScreen(),
         '/notes': (context) =>  NotesScreen(),

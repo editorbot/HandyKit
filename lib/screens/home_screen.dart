@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:bassicity/controllers/native_ad_controller.dart';
 import 'package:bassicity/helper/ad_helper.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -19,6 +22,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   late Animation<double> _animation;
   bool _isOpen = false;
   final _adController=NativeAdController();
+  StreamSubscription? _connectivitySubscription;
+  bool _showNoInternetBanner = false;
 
   final List<MenuItem> _menuItems = [
     MenuItem(
@@ -62,11 +67,18 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       parent: _animationController,
       curve: Curves.easeInOut,
     );
+    // Listen to connectivity changes
+    _connectivitySubscription = Connectivity().onConnectivityChanged.listen((result) {
+      setState(() {
+        _showNoInternetBanner = (result == ConnectivityResult.none);
+      });
+    });
   }
 
   @override
   void dispose() {
     _animationController.dispose();
+    _connectivitySubscription?.cancel();
     super.dispose();
   }
 
@@ -93,128 +105,150 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     _adController.ad=AdHelper.loadNativeAd(adController: _adController);
     return Obx(()=>
       Scaffold(
-        body: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF1a1a2e),
-                Color(0xFF16213e),
-                Color(0xFF0f3460),
+        body: Stack(
+          children: [Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xFF1a1a2e),
+                  Color(0xFF16213e),
+                  Color(0xFF0f3460),
+                ],
+              ),
+            ),
+            child: Stack(
+              children: [
+                // Main Content
+                SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 60),
+                        // Header
+                        const Icon(
+                          Icons.build,
+                          size: 60,
+                          color: Color(0xFFFFD700),
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          'HandyKit',
+                          style: TextStyle(
+                            fontSize: 42,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                            letterSpacing: 1,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          'Your All-in-One Utility App',
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Color(0xFFa0a0a0),
+                          ),
+                        ),
+                        const SizedBox(height: 40),
+                        // Features
+                        const Text(
+                          'Tap the button below to get started!',
+                          style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 32),
+                        Expanded(
+                          child: Wrap(
+                            spacing: 20,
+                            runSpacing: 32,
+                            alignment: WrapAlignment.spaceAround,
+                            children: _menuItems.map((item) {
+                              return SizedBox(
+                                width: (MediaQuery.of(context).size.width - 60) / 2,
+                                child: InkWell(
+                                  onTap: ()=>_navigateTo(item.route),
+                                  child: Column(
+                                    children: [
+                                      Container(
+                                        width: 70,
+                                        height: 70,
+                                        decoration: BoxDecoration(
+                                          color: item.color,
+                                          shape: BoxShape.circle,
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: Colors.black.withOpacity(0.3),
+                                              blurRadius: 8,
+                                              offset: const Offset(0, 4),
+                                            ),
+                                          ],
+                                        ),
+                                        child: Icon(
+                                          item.icon,
+                                          size: 35,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 12),
+                                      Text(
+                                        item.title,
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            }).toList(),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                // Overlay
+                if (_isOpen)
+                  GestureDetector(
+                    onTap: _toggleMenu,
+                    child: Container(
+                      color: Colors.black.withOpacity(0.5),
+                    ),
+                  ),
+
               ],
             ),
+
           ),
-          child: Stack(
-            children: [
-              // Main Content
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 60),
-                      // Header
-                      const Icon(
-                        Icons.build,
-                        size: 60,
-                        color: Color(0xFFFFD700),
-                      ),
-                      const SizedBox(height: 16),
-                      const Text(
-                        'HandyKit',
-                        style: TextStyle(
-                          fontSize: 42,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                          letterSpacing: 1,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'Your All-in-One Utility App',
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Color(0xFFa0a0a0),
-                        ),
-                      ),
-                      const SizedBox(height: 40),
-                      // Features
-                      const Text(
-                        'Tap the button below to get started!',
-                        style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 32),
-                      Expanded(
-                        child: Wrap(
-                          spacing: 20,
-                          runSpacing: 32,
-                          alignment: WrapAlignment.spaceAround,
-                          children: _menuItems.map((item) {
-                            return SizedBox(
-                              width: (MediaQuery.of(context).size.width - 60) / 2,
-                              child: InkWell(
-                                onTap: ()=>_navigateTo(item.route),
-                                child: Column(
-                                  children: [
-                                    Container(
-                                      width: 70,
-                                      height: 70,
-                                      decoration: BoxDecoration(
-                                        color: item.color,
-                                        shape: BoxShape.circle,
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.black.withOpacity(0.3),
-                                            blurRadius: 8,
-                                            offset: const Offset(0, 4),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Icon(
-                                        item.icon,
-                                        size: 35,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 12),
-                                    Text(
-                                      item.title,
-                                      style: const TextStyle(
-                                        fontSize: 16,
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          }).toList(),
-                        ),
-                      ),
-                    ],
+            // Show banner if internet is lost
+            if (_showNoInternetBanner)
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  color: Colors.red,
+                  child: const Text(
+                    '⚠️ No Internet Connection',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
               ),
-              // Overlay
-              if (_isOpen)
-                GestureDetector(
-                  onTap: _toggleMenu,
-                  child: Container(
-                    color: Colors.black.withOpacity(0.5),
-                  ),
-                ),
-      
-            ],
-          ),
-      
+    ]
         ),
         // floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
         // floatingActionButton: // Floating Menu
