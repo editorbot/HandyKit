@@ -172,7 +172,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                               return SizedBox(
                                 width: (MediaQuery.of(context).size.width - 60) / 2,
                                 child: InkWell(
-                                  onTap: ()=>_navigateTo(item.route),
+                                  onTap: ()=> _showNoInternetBanner ? ShowInternetBanner() : _navigateTo(item.route),
                                   child: Column(
                                     children: [
                                       Container(
@@ -229,25 +229,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
             ),
 
           ),
-            // Show banner if internet is lost
-            if (_showNoInternetBanner)
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  color: Colors.red,
-                  child: const Text(
-                    '⚠️ No Internet Connection',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
+            if (_showNoInternetBanner) ShowInternetBanner()
     ]
         ),
         // floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -294,7 +276,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       SizedBox(height:85,child:
       AdWidget(ad: _adController.ad!)
        )
-        ):null
+        ):Container(height: 85,)
         ,
       ),
     );
@@ -372,6 +354,27 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         ],
       ),
     );
+  }
+  Widget ShowInternetBanner(){
+    // Show banner if internet is lost
+    return
+      Positioned(
+        top: 0,
+        left: 0,
+        right: 0,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          color: Colors.red,
+          child: const Text(
+            '⚠️ No Internet Connection',
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
   }
 }
 
