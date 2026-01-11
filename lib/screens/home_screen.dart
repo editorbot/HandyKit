@@ -276,7 +276,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       SizedBox(height:85,child:
       AdWidget(ad: _adController.ad!)
        )
-        ):Container(height: 85,)
+        ):Container(height: 85,child: CircularProgressIndicator(),)
         ,
       ),
     );
