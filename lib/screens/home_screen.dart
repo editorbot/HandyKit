@@ -99,6 +99,10 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       Navigator.pushNamed(context, route);
     });
   }
+  void _nnavigateTo(String route) {
+    // _toggleMenu();
+    Navigator.pushNamed(context, route);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -172,7 +176,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                               return SizedBox(
                                 width: (MediaQuery.of(context).size.width - 60) / 2,
                                 child: InkWell(
-                                  onTap: ()=> _showNoInternetBanner ? ShowInternetBanner() : item.route=="/notes" ? AdHelper.showRewardedAd(onComplete: (){_navigateTo(item.route);}) : AdHelper.showInterstitialAd(onComplete: (){ _navigateTo(item.route);}),
+                                  onTap: (){_showNoInternetBanner ? ShowInternetBanner() : item.route=="/notes" ? AdHelper.showRewardedAd(onComplete: (){_nnavigateTo(item.route);}) : AdHelper.showInterstitialAd(onComplete: (){ _navigateTo(item.route);});},
                                   child: Column(
                                     children: [
                                       Container(

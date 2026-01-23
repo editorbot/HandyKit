@@ -164,26 +164,30 @@ class AdHelper {
 
 
  static void  showRewardedAd({required VoidCallback onComplete}) {
-   MyDialogs.showProgress();
-   RewardedAd.load(
-     adUnitId: "ca-app-pub-3940256099942544/1033173712",
-     request: AdRequest(),
-     rewardedAdLoadCallback: RewardedAdLoadCallback(
-       onAdLoaded: (ad) {
-
-         Get.back();
-         ad.show(onUserEarnedReward:
-             (AdWithoutView ad, RewardItem rewardItem) {
-           onComplete();
-         },);
-       },
-       onAdFailedToLoad: (err) {
-         Get.back();
-         log('Failed to load an rewarded ad: ${err.message}');
-         
-       },
-     ),
-   );
+   try {
+     MyDialogs.showProgress();
+     RewardedAd.load(
+       adUnitId: "/21775744923/example/rewarded",
+       request: AdRequest(),
+       rewardedAdLoadCallback: RewardedAdLoadCallback(
+         onAdLoaded: (ad) {
+           Get.back();
+           ad.show(onUserEarnedReward:
+               (AdWithoutView ad, RewardItem rewardItem) {
+             onComplete();
+           },);
+         },
+         onAdFailedToLoad: (err) {
+           Get.back();
+           log('Failed to load an rewarded ad: ${err.message}');
+         },
+       ),
+     );
+   }catch (e, stack) {
+     print('RewardedAd.load CRASHED: $e');
+     print('Stack: $stack');
+     Get.back();  // force dismiss if possible
+   }
  }
 }
 class AppOpenAdManager{
