@@ -79,7 +79,7 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
-
+  late AppLifecycleReactor _appLifecycleReactor;
   void _incrementCounter() {
     setState(() {
       // This call to setState tells the Flutter framework that something has
@@ -90,7 +90,14 @@ class _MyHomePageState extends State<MyHomePage> {
       _counter++;
     });
   }
-
+@override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    AppOpenAdManager appOpenAdManager = AppOpenAdManager()..loadAd();
+    _appLifecycleReactor = AppLifecycleReactor(
+        appOpenAdManager: appOpenAdManager);
+  }
   @override
   Widget build(BuildContext context) {
     mq=MediaQuery.of(context).size;

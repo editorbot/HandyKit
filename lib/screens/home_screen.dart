@@ -172,7 +172,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                               return SizedBox(
                                 width: (MediaQuery.of(context).size.width - 60) / 2,
                                 child: InkWell(
-                                  onTap: ()=> _showNoInternetBanner ? ShowInternetBanner() : _navigateTo(item.route),
+                                  onTap: ()=> _showNoInternetBanner ? ShowInternetBanner() : item.route=="/notes" ? AdHelper.showRewardedAd(onComplete: (){_navigateTo(item.route);}) : AdHelper.showInterstitialAd(onComplete: (){ _navigateTo(item.route);}),
                                   child: Column(
                                     children: [
                                       Container(
@@ -276,7 +276,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       SizedBox(height:85,child:
       AdWidget(ad: _adController.ad!)
        )
-        ):Container(height: 85,child: CircularProgressIndicator(),)
+        ):Container(height: 85,child: Center(child: CircularProgressIndicator()),)
         ,
       ),
     );

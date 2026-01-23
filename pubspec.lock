@@ -192,6 +192,118 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.7.3"
+  gma_mediation_applovin:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_applovin
+      sha256: da261506c474650b51d941c237e2d2825ebea71a4dc3356fbe16fa8c43cc4226
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.5.1"
+  gma_mediation_chartboost:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_chartboost
+      sha256: "5e5b3b074409d4a17f52e9c86fe2d672a7fc8392ca8a8b96fe9fae0cdf902bd5"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.3.3"
+  gma_mediation_dtexchange:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_dtexchange
+      sha256: "8b7e5da25be4fc2eb959814b3b33698e4f8d25999cade31cb3bb5427ab5c26c6"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.3.1"
+  gma_mediation_imobile:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_imobile
+      sha256: d4ce3e65b0fe39b760a883d4eb548bef3368fb53638440b5f71f6e716cafda84
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.2"
+  gma_mediation_inmobi:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_inmobi
+      sha256: d0a22d5de0542bb15b68b4259e0e26d6e307896a006415a060e4c98d770b0f03
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.0"
+  gma_mediation_ironsource:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_ironsource
+      sha256: d1053ef0fe2c2ac1c304d6589976e03bf9192e54fdb160daec449821825af725
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.1.0"
+  gma_mediation_liftoffmonetize:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_liftoffmonetize
+      sha256: "0e84a4dd4e1273c866a14716a1dd4d67aff2faead047d76919a3afa82ab47996"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.4.1"
+  gma_mediation_line:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_line
+      sha256: e08304eba4afc6c6b9da4ba9ac149b5e768a907f6dfa9c9dea66e03c00af11ea
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.6"
+  gma_mediation_maio:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_maio
+      sha256: "774e9474e3ba8d5d0876588431217b47f6cbedb78bec2c0e9329d017492bb2f7"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.1"
+  gma_mediation_meta:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_meta
+      sha256: "765367719c81043ee9cde12c854fae9c8de00c619bb0811fd8ce63541d962710"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.5.0"
+  gma_mediation_mintegral:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_mintegral
+      sha256: "9950e9a2b23ce3ed50e4316780fcef6f2e5758de5f7c3618f98826afee999150"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.1"
+  gma_mediation_moloco:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_moloco
+      sha256: "0e4163a8ea148fc0d770adf61231cd5efaedc3454a0df4a583b604a61ab46525"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.0"
+  gma_mediation_pangle:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_pangle
+      sha256: "4eccea042cd9c25e2e17db4004645837311f4735572defabd00d2320490fc82e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.5.1"
+  gma_mediation_unity:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_unity
+      sha256: "8dac2daf66a4024ccf65ba63efc1dd1623406e53e79d5f086a14767c3bde587e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.6.3"
   google_mobile_ads:
     dependency: "direct main"
     description:
