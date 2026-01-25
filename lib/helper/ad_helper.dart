@@ -21,7 +21,8 @@ class AdHelper {
  static bool _interstitialAdLoaded = false;
  static NativeAd? _nativeAd;
  static bool _nativeAdLoaded = false;
-
+ static RewardedAd? _rewardedAd;
+ static bool _rewardedAdLoaded = false;
 
 
 
@@ -162,7 +163,11 @@ class AdHelper {
        ..load();
    }
 
-
+  static void _resetRewardedAd(){
+    _rewardedAd?.dispose();
+    _rewardedAd=null;
+    _rewardedAdLoaded = false;
+  }
  static void  showRewardedAd({required VoidCallback onComplete}) {
    try {
      MyDialogs.showProgress();
@@ -190,95 +195,95 @@ class AdHelper {
    }
  }
 }
-class AppOpenAdManager{
-  AppOpenAd? _appOpenAd;
-  bool _isShowingAd = false;
-  /// Maximum duration allowed between loading and showing the ad.
-  final Duration maxCacheDuration = Duration(hours: 4);
-
-  /// Keep track of load time so we don't show an expired ad.
-  DateTime? _appOpenLoadTime;
-
-
-  /// Load an AppOpenAd.
-  void loadAd() {
-    AppOpenAd.loadWithAdManagerAdRequest(
-      adUnitId: "/21775744923/example/app-open",
-      adManagerAdRequest: AdManagerAdRequest(),
-      adLoadCallback: AppOpenAdLoadCallback(
-        onAdLoaded: (ad) {
-          print('$ad loaded');
-          _appOpenLoadTime = DateTime.now();
-          _appOpenAd = ad;
-        },
-        onAdFailedToLoad: (error) {
-          print('AppOpenAd failed to load: $error');
-          // Handle the error.
-        },
-      ),
-    );
-
-  }
-  /// Whether an ad is available to be shown.
-  bool get isAdAvailable {
-    return _appOpenAd != null;
-  }
-
-  void showAdIfAvailable() {
-    if (!isAdAvailable) {
-      print('Tried to show ad before available.');
-      loadAd();
-      return;
-    }
-    if (_isShowingAd) {
-      print('Tried to show ad while already showing an ad.');
-      return;
-    }
-    if (DateTime.now().subtract(maxCacheDuration).isAfter(_appOpenLoadTime!)) {
-      print('Maximum cache duration exceeded. Loading another ad.');
-      _appOpenAd!.dispose();
-      _appOpenAd = null;
-      loadAd();
-      return;
-    }
-    // Set the fullScreenContentCallback and show the ad.
-    _appOpenAd!.fullScreenContentCallback = FullScreenContentCallback(
-      onAdShowedFullScreenContent: (ad) {
-        _isShowingAd = true;
-        print('$ad onAdShowedFullScreenContent');
-      },
-      onAdFailedToShowFullScreenContent: (ad, error) {
-        print('$ad onAdFailedToShowFullScreenContent: $error');
-        _isShowingAd = false;
-        ad.dispose();
-        _appOpenAd = null;
-      },
-      onAdDismissedFullScreenContent: (ad) {
-        print('$ad onAdDismissedFullScreenContent');
-        _isShowingAd = false;
-        ad.dispose();
-        _appOpenAd = null;
-        loadAd();
-      },
-    );
-  }
-}
-class AppLifecycleReactor {
-  final AppOpenAdManager appOpenAdManager;
-
-  AppLifecycleReactor({required this.appOpenAdManager});
-
-  void listenToAppStateChanges() {
-    AppStateEventNotifier.startListening();
-    AppStateEventNotifier.appStateStream
-        .forEach((state) => _onAppStateChanged(state));
-  }
-
-  void _onAppStateChanged(AppState appState) {
-    // Try to show an app open ad if the app is being resumed and
-    // we're not already showing an app open ad.
-    if (appState == AppState.foreground) {
-      appOpenAdManager.showAdIfAvailable();
-    }
-  }
-}
+// class AppOpenAdManager{
+//  static AppOpenAd? _appOpenAd;
+//  static bool _isShowingAd = false;
+//   /// Maximum duration allowed between loading and showing the ad.
+// static  final Duration maxCacheDuration = Duration(hours: 4);
+//
+//   /// Keep track of load time so we don't show an expired ad.
+//  static DateTime? _appOpenLoadTime;
+//
+//
+//   /// Load an AppOpenAd.
+//   static   loadAd() {
+//     AppOpenAd.loadWithAdManagerAdRequest(
+//       adUnitId: "/21775744923/example/app-open",
+//       adManagerAdRequest: AdManagerAdRequest(),
+//       adLoadCallback: AppOpenAdLoadCallback(
+//         onAdLoaded: (ad) {
+//           print('$ad loaded');
+//           _appOpenLoadTime = DateTime.now();
+//           _appOpenAd = ad;
+//         },
+//         onAdFailedToLoad: (error) {
+//           print('AppOpenAd failed to load: $error');
+//           // Handle the error.
+//         },
+//       ),
+//     );
+//
+//   }
+//   /// Whether an ad is available to be shown.
+//  static bool get isAdAvailable {
+//     return _appOpenAd != null;
+//   }
+//
+//   static showAdIfAvailable() {
+//     if (!isAdAvailable) {
+//       print('Tried to show ad before available.');
+//       loadAd();
+//       return;
+//     }
+//     if (_isShowingAd) {
+//       print('Tried to show ad while already showing an ad.');
+//       return;
+//     }
+//     if (DateTime.now().subtract(maxCacheDuration).isAfter(_appOpenLoadTime!)) {
+//       print('Maximum cache duration exceeded. Loading another ad.');
+//       _appOpenAd!.dispose();
+//       _appOpenAd = null;
+//       loadAd();
+//       return;
+//     }
+//     // Set the fullScreenContentCallback and show the ad.
+//     _appOpenAd!.fullScreenContentCallback = FullScreenContentCallback(
+//       onAdShowedFullScreenContent: (ad) {
+//         _isShowingAd = true;
+//         print('$ad onAdShowedFullScreenContent');
+//       },
+//       onAdFailedToShowFullScreenContent: (ad, error) {
+//         print('$ad onAdFailedToShowFullScreenContent: $error');
+//         _isShowingAd = false;
+//         ad.dispose();
+//         _appOpenAd = null;
+//       },
+//       onAdDismissedFullScreenContent: (ad) {
+//         print('$ad onAdDismissedFullScreenContent');
+//         _isShowingAd = false;
+//         ad.dispose();
+//         _appOpenAd = null;
+//         loadAd();
+//       },
+//     );
+//   }
+// }
+// class AppLifecycleReactor {
+//   final AppOpenAdManager appOpenAdManager;
+//
+//   AppLifecycleReactor({required this.appOpenAdManager});
+//
+//   void listenToAppStateChanges() {
+//     AppStateEventNotifier.startListening();
+//     AppStateEventNotifier.appStateStream
+//         .forEach((state) => _onAppStateChanged(state));
+//   }
+//
+//   void _onAppStateChanged(AppState appState) {
+//     // Try to show an app open ad if the app is being resumed and
+//     // we're not already showing an app open ad.
+//     if (appState == AppState.foreground) {
+//       AppOpenAdManager.showAdIfAvailable();
+//     }
+//   }
+// }

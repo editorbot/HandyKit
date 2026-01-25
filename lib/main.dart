@@ -7,10 +7,12 @@ import 'package:bassicity/screens/torch_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'helper/ad_helper.dart';
 import 'helper/config.dart';
 late Size mq;
+AppOpenAd? _appOpenAd;
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
@@ -18,9 +20,25 @@ Future<void> main() async {
   await Config.initConfig();
   // await Pref.initializeHive();
   await AdHelper.initAds();
+  loadAds();
   runApp(const MyApp());
 }
+loadAds(){
+  AppOpenAd.load(adUnitId: "/21775744923/example/app-open",
+      request: AdRequest(),
+      adLoadCallback: AppOpenAdLoadCallback(
+        onAdLoaded: (ad) {
+          print('$ad loaded');
 
+          _appOpenAd = ad;
+          _appOpenAd!.show();
+        },
+        onAdFailedToLoad: (error) {
+          print('AppOpenAd failed to load: $error');
+          // Handle the error.
+        },
+      ));
+}
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -80,7 +98,7 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
-  late AppLifecycleReactor _appLifecycleReactor;
+  // late AppLifecycleReactor _appLifecycleReactor;
   void _incrementCounter() {
     setState(() {
       // This call to setState tells the Flutter framework that something has
@@ -95,9 +113,9 @@ class _MyHomePageState extends State<MyHomePage> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    AppOpenAdManager appOpenAdManager = AppOpenAdManager()..loadAd();
-    _appLifecycleReactor = AppLifecycleReactor(
-        appOpenAdManager: appOpenAdManager);
+    // AppOpenAdManager appOpenAdManager = AppOpenAdManager()..loadAd();
+    // _appLifecycleReactor = AppLifecycleReactor(
+    //     appOpenAdManager: appOpenAdManager);
   }
   @override
   Widget build(BuildContext context) {
