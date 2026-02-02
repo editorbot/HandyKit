@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:link_text/link_text.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'notes_screen.dart';
 class NoteDetailScreen extends StatefulWidget {
@@ -199,14 +201,31 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                           margin: const EdgeInsets.symmetric(vertical: 16),
                           color: Colors.black.withOpacity(0.1),
                         ),
-                        Text(
-                          widget.note.content,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            color: Color(0xFF444444),
-                            height: 1.5,
-                          ),
-                        ),
+                    LinkText(
+                      widget.note.content,
+                      textStyle: const TextStyle(
+                        fontSize: 16,
+                        color: Color(0xFF444444),
+                        height: 1.5,
+                      ),
+                      linkStyle: const TextStyle(
+                        fontSize: 16,
+                        color: Colors.blue,
+
+                        height: 1.5,
+                      ),
+                      onLinkTap: (url) async {
+                        final uri = Uri.parse(url);
+                        if (await canLaunchUrl(uri)) {
+                          await launchUrl(uri, mode: LaunchMode.externalApplication);
+                        } else {
+                          // Optional: show error snackbar
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Could not open $url')),
+                          );
+                        }
+                      },
+                    ),
                       ],
                     ),
                   ),

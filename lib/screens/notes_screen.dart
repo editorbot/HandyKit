@@ -1,3 +1,4 @@
+import 'package:bassicity/screens/notes_detail_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -376,6 +377,12 @@ class _NotesScreenState extends State<NotesScreen> {
                     return GestureDetector(
                       onTap: () {
                         // Navigate to note detail (implement separately)
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => NoteDetailScreen(note: note),
+                          ),
+                        );
                       },
                       child: Container(
                         margin: const EdgeInsets.only(bottom: 12),
