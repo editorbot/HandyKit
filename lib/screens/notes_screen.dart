@@ -375,14 +375,18 @@ class _NotesScreenState extends State<NotesScreen> {
                   itemBuilder: (context, index) {
                     final note = filteredNotes[index];
                     return GestureDetector(
-                      onTap: () {
+                      onTap: () async {
                         // Navigate to note detail (implement separately)
-                        Navigator.push(
+                        final result = await   Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder: (context) => NoteDetailScreen(note: note),
                           ),
                         );
+                        // Reload notes if changes were made
+                        if (result == true) {
+                          loadNotes();
+                        }
                       },
                       child: Container(
                         margin: const EdgeInsets.only(bottom: 12),

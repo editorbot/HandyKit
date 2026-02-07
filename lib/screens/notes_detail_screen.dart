@@ -63,6 +63,9 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Note saved successfully')),
         );
+
+        // Pop with true to indicate changes were made
+        Navigator.pop(context, true);
       }
     }
   }
